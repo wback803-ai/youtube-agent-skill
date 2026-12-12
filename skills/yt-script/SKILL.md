@@ -17,7 +17,8 @@ words did not earn. Two tools here keep the writing honest:
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/hookscore.py hooks.txt       # score and rank English opening lines
 python3 ${CLAUDE_SKILL_DIR}/hookscore.py --language other --hook "..."  # partial score for other languages
-python3 ${CLAUDE_SKILL_DIR}/scriptcheck.py script.json   # is it ready to be spoken?
+python3 ${CLAUDE_SKILL_DIR}/scriptcheck.py script.json   # English hook scoring
+python3 ${CLAUDE_SKILL_DIR}/scriptcheck.py script.json --language other  # partial score for other languages
 ```
 
 The tools live in this skill's folder. `${CLAUDE_SKILL_DIR}` is that folder in Claude Code; anywhere
