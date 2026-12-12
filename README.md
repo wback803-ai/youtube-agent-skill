@@ -235,7 +235,8 @@ into a chat also works, without the tools.
 Plain Python 3.8+, standard library only. They work without Claude too.
 
 ```bash
-python3 skills/yt-script/hookscore.py --hook "one line"         # score an opening
+python3 skills/yt-script/hookscore.py --hook "one line"         # score an English opening
+python3 skills/yt-script/hookscore.py --language other --hook "..." # partial, language-neutral score
 python3 skills/yt-script/scriptcheck.py script.json             # is a script ready to be spoken?
 python3 skills/yt-package/title.py --title "..." --thumb "..."  # title + thumbnail check
 python3 skills/yt-research/sourcekit.py find source.txt "..."   # where a source says it, with line numbers
