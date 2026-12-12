@@ -383,6 +383,14 @@ class Skills(unittest.TestCase):
             for rel in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:py|json))", body):
                 self.assertTrue(os.path.exists(os.path.normpath(os.path.join(SKILLS, d, rel))), (d, rel))
 
+    def test_futelvo_seo_is_pillar_and_language_aware(self):
+        body = read(os.path.join(SKILLS, "yt-seo", "SKILL.md"))
+        for term in ("Real football", "Gaming", "Highlights", "Shorts",
+                     "5,000-byte", "500 characters", "optional", "Dari",
+                     "rights or permission", "three realistic searches"):
+            self.assertIn(term, body)
+        self.assertNotIn("exactly one hashtag", body.lower())
+
 
 if __name__ == "__main__":
     unittest.main()
