@@ -378,8 +378,9 @@ class ScriptCheck(unittest.TestCase):
         paras = ["چرا این مسابقه در دقیقه نود تغییر کرد؟ " + " ".join(["این یک متن آزمایشی برای بررسی زبان دری است"] * 6)]
         paras += [self.PARA] * 7
         r = scriptcheck.check(self.text(paras), names=[], sources=["x"], lo=100, hi=2000,
-                              hook_min=0, language="other")
+                              language="other")
         self.assertEqual(r["errors"], [])
+        self.assertTrue(any("partial language-neutral score" in w for w in r["warnings"]))
 
     def test_errors(self):
         r = scriptcheck.check(self.text(["Hello everyone, welcome back to the channel today.", "In 1999 we went; it was (sort of) fine - really"]), lo=750, hi=1500)
