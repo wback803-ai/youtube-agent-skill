@@ -36,7 +36,8 @@ punctuation; a `whisper` transcript does, and gives cleaner sentence edges. Neve
 - **DEAD**: gaps longer than the floor, trimmed from the middle so both sides keep a breath.
   Cutting tight against speech is what makes a tightened take sound breathless.
 - **FILLER**: cues that are nothing but filler - English ("um", "so yeah", "basically"), Spanish
-  ("bueno", "o sea"), Hindi ("matlab", "accha", "मतलब") and Nepali ("ani", "khai", "अनि"). Other
+  ("bueno", "o sea"), Hindi ("matlab", "accha", "मतलब"), Nepali ("ani", "khai", "अनि"), and
+  common Dari/Persian fillers ("یعنی", "خب", "مثلاً", "آها", "اممم"). Other
   languages get DEAD and REPEAT only; say so.
 - **REPEAT**: a sentence started again. The abandoned attempt is the one cut, usually the shorter,
   and it is found even with an "um" between the two tries.
