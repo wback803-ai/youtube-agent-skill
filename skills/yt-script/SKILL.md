@@ -25,7 +25,7 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 
 ## Before you start
 
-1. Read `~/.claude/youtube/voice.md` if it exists: who the viewer is, how the creator talks, the
+1. Read `profiles/futelvo/voice.md` if it exists: who the viewer is, how the creator talks, the
    words they never use, the claims they will not make. If it is missing, ask for three of their
    videos, work out the voice, and write the file. Words in someone else's voice cannot be read
    aloud convincingly.
