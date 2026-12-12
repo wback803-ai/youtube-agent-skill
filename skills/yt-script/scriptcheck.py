@@ -59,7 +59,13 @@ def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60, language="en
             hook.append(sent)
             if len(" ".join(hook).split()) >= 14: break
         _, verdict, formula, _ = hookscore(" ".join(hook), language=language)
-        if verdict < hook_min: errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
+        if language == "en" and verdict < hook_min:
+            errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
+        elif language == "other":
+            warns.append(
+                f"opening has a partial language-neutral score of {verdict}; "
+                "review address, stakes, curiosity and formula fit manually in the script language"
+            )
         mid = paras[max(1, len(paras) * 2 // 5): max(2, len(paras) * 3 // 5)]
         if not any("?" in p or re.search(r"\b(but|yet|until|then)\b", p, re.I) for p in mid):
             warns.append("no turn near the middle - a question or a reversal around 45% resets attention")
