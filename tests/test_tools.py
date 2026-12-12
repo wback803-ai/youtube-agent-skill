@@ -64,6 +64,12 @@ class DeadAir(unittest.TestCase):
         for s in ("are", "matlab kya hai", "मतलब यह है कि", "tomato"):
             self.assertFalse(deadair.FILLER_ONLY.match(s), s)
 
+    def test_dari_persian_fillers(self):
+        for s in ("یعنی، خب", "خب", "خوب، ببین", "مثلاً", "آها", "اممم", "در واقع", "چی میگن"):
+            self.assertTrue(deadair.FILLER_ONLY.match(s), s)
+        for s in ("خوب بازی کرد", "یعنی این مسابقه مهم است", "خبر تازه", "ببین این گل را"):
+            self.assertFalse(deadair.FILLER_ONLY.match(s), s)
+
     def test_caption_annotations_are_not_speech(self):
         import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".srt", delete=False, encoding="utf-8") as f:
