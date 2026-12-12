@@ -57,6 +57,47 @@
 - Keep captions readable and the title faithful to the clip.
 - Do not remove context in a way that changes the meaning of a play or statement.
 
+## Format-specific workflows
+
+Choose the workflow from the actual video brief. Do not force every upload into a long-form video or turn every long video into a Short.
+
+### Football videos
+- Establish whether the video is a preview, recap, analysis, history, or player/team feature.
+- For previews, distinguish confirmed information from expected or uncertain line-ups and predictions.
+- For recaps, verify the final score and key events before writing.
+- For analysis, label opinions and tactical interpretations as analysis, not fact.
+- Include the competition, season, and match date when needed to identify the event.
+
+### Gaming videos
+- Establish the game title, edition, platform, mode, teams, and season only from supplied evidence.
+- For career-mode episodes, preserve continuity supplied by the creator; do not invent transfers, results, fixtures, or story events.
+- Make clear when an event is in-game rather than real-world football.
+- Package gameplay highlights around the actual recorded moment.
+
+### Highlights videos
+- Confirm the source and publishing authorization of footage before recommending publication.
+- Preserve enough context to represent the play or event fairly.
+- Do not imply that edited or simulated footage is official match footage.
+- If rights are unclear, flag the issue instead of suggesting ways around copyright systems.
+
+### Shorts
+- Treat a Short as a standalone piece with one main moment or idea.
+- Use a fast, specific opening; provide essential context in the first lines or captions.
+- Keep the script proportionate to the requested duration. Do not apply a long-form word target to a Short.
+- Do not cut away context that changes the meaning of a goal, save, quote, or gameplay moment.
+- Use vertical framing notes when adapting horizontal footage; identify important action that a crop may remove.
+
+## Workflow handoff
+
+When preparing a FUTELVO upload, identify its pillar and format first, then use only the relevant stages:
+- Research and factual verification for claims about real football, players, competitions, or statistics.
+- Script and hook development when narration or spoken context is needed.
+- Editing and retention review when a transcript or Studio retention export is supplied.
+- Title, thumbnail, description, hashtags, and tags for the actual upload package.
+- Chapters only for eligible long-form videos with a transcript.
+
+Do not claim that a stage was completed unless its source material was supplied and it was actually checked. A gaming clip may need packaging without football research; a researched football video may need source verification before scripting.
+
 ## Packaging and metadata
 
 For each upload, prepare metadata that matches the actual video:
