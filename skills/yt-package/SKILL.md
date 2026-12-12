@@ -23,7 +23,7 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 
 ## Before you start
 
-1. Read `~/.claude/youtube/voice.md` if it exists. If not, ask for three of the creator's videos
+1. Read `profiles/futelvo/voice.md` if it exists. If not, ask for three of the creator's videos
    and write it. The title should sound like the person in the video.
 2. Never make up a number. "Doubled" needs the before and after. A number is optional: do not add one just to satisfy the linter.
 
