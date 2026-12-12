@@ -107,6 +107,30 @@ class HookScore(unittest.TestCase):
         # "stop" matches both The Mistake and The Warning once each; The Mistake is listed first
         self.assertEqual(hookscore.classify("Stop wasting your mornings")[0], "The Mistake")
 
+    def test_other_language_marks_english_properties_unscored(self):
+        parts, verdict, formula, hits = hookscore.score(
+            "چرا این مسابقه در دقیقه نود تغییر کرد؟", language="other")
+        self.assertIsNotNone(parts["SPECIFICITY"])
+        self.assertIsNotNone(parts["BREVITY"])
+        for key in ("ADDRESS", "STAKES", "CURIOSITY"):
+            self.assertIsNone(parts[key])
+        self.assertEqual(formula, "Not evaluated (English-only formulas)")
+        self.assertEqual(hits, 0)
+        self.assertGreaterEqual(verdict, 0)
+
+    def test_english_default_is_unchanged(self):
+        implicit = hookscore.score("Why do you lose 40% of viewers?")[0]
+        explicit = hookscore.score("Why do you lose 40% of viewers?", language="en")[0]
+        self.assertEqual(implicit, explicit)
+
+    def test_other_language_cli_json_marks_partial_score(self):
+        code, out, err = run("yt-script/hookscore.py", "--language", "other",
+                             "--hook", "چرا این مسابقه تغییر کرد؟", "--json")
+        self.assertEqual(code, 0, err)
+        row = json.loads(out)[0]
+        self.assertEqual(row["score_type"], "partial")
+        self.assertIsNone(row["properties"]["ADDRESS"])
+
     def test_cli_missing_file_fails(self):
         code, _, err = run("yt-script/hookscore.py", "nope.txt")
         self.assertNotEqual(code, 0)
