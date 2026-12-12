@@ -32,7 +32,7 @@ case. A `whisper` transcript gives cleaner cuts.
 
 ## Before you start
 
-Read `~/.claude/youtube/voice.md` if it exists. The new opening line is spoken or captioned in the
+Read `profiles/futelvo/voice.md` if it exists. The new opening line is spoken or captioned in the
 creator's voice, and the "will not claim" list still applies.
 
 ## Picking
