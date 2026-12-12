@@ -192,6 +192,7 @@ class Chapters(unittest.TestCase):
         self.assertEqual(chapters.keywords("Codificación de scripts"), {"codificación", "scripts"})
         self.assertEqual(chapters.keywords("привет настройка канала"), {"привет", "настройка", "канала"})
         self.assertIn("don't", chapters.keywords("don't stop"))
+        self.assertEqual(chapters.keywords("برای همین یعنی فوتبال بازی"), {"فوتبال", "بازی"})
 
     def test_hour_labels(self):
         self.assertEqual(chapters.mmss(65), "01:05")
