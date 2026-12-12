@@ -192,8 +192,24 @@ Claude rewrites them in your voice.
 /plugin install youtube-agent-skill@utillayer
 ```
 
-**2. Set your channel voice.** For FUTELVO, keep `profiles/futelvo/voice.md` with the repository; the skills use that profile when working in this project. For another channel, copy [`templates/voice.md`](templates/voice.md) to
-`~/.claude/youtube/voice.md` and fill it in, or provide examples and create a voice profile. Skills use the active profile where applicable.
+**2. Set your channel voice.** The FUTELVO profile is included at [`profiles/futelvo/voice.md`](profiles/futelvo/voice.md).
+
+- **Using the skills from this repository checkout:** keep the repository available and run the skills in this project; the FUTELVO-aware skill instructions point to `profiles/futelvo/voice.md`.
+- **Using skills installed separately (for example, in `~/.claude/skills/`):** copy the profile to the configured voice-file location so skills running outside this checkout can find it.
+
+PowerShell (Windows):
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\youtube" | Out-Null
+Copy-Item "profiles/futelvo/voice.md" "$HOME\.claude\youtube\voice.md" -Force
+```
+
+Bash (macOS/Linux):
+```bash
+mkdir -p ~/.claude/youtube
+cp profiles/futelvo/voice.md ~/.claude/youtube/voice.md
+```
+
+For another channel, copy [`templates/voice.md`](templates/voice.md) to the same configured location and fill it in. Do not assume the profile is loaded automatically when using a separately installed upstream marketplace version.
 
 **3. Ask.**
 
