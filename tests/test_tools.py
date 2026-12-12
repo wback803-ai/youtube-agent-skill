@@ -176,6 +176,26 @@ class Title(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Qué", out)
 
+    def test_dari_title_does_not_need_a_number(self):
+        r = title.check("گل آخر رئال مادرید در لحظه حساس")
+        kinds = [k for k, _ in r["issues"]]
+        self.assertNotIn("no-number", kinds)
+        self.assertNotIn("front-load", kinds)
+
+    def test_number_is_optional_but_real_figures_are_noted(self):
+        plain = title.check("A dramatic late winner")
+        numbered = title.check("A dramatic winner in 2026")
+        self.assertNotIn("no-number", [k for k, _ in plain["issues"]])
+        self.assertIn("carries a concrete figure (2026)", numbered["good"])
+
+    def test_forbidden_angle_brackets_are_flagged(self):
+        r = title.check("Real Madrid <vs> Barcelona")
+        self.assertIn("forbidden-character", [k for k, _ in r["issues"]])
+
+    def test_empty_title_is_flagged(self):
+        r = title.check("")
+        self.assertIn("empty", [k for k, _ in r["issues"]])
+
 
 class Chapters(unittest.TestCase):
     def test_valid_and_on_section_breaks(self):
