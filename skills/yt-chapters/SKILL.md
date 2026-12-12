@@ -25,7 +25,7 @@ yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format vtt -o tran
 
 ## Before you start
 
-Read `~/.claude/youtube/voice.md` if it exists: chapter titles are the creator's words, not yours.
+Read `profiles/futelvo/voice.md` if it exists: chapter titles are the creator's words, not yours.
 Without it, title plainly and mention that the voice file would sharpen them.
 
 ## YouTube's rules
