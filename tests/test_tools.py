@@ -409,6 +409,15 @@ class Skills(unittest.TestCase):
             self.assertIn(term, body)
         self.assertNotIn("Six videos in a week", body)
 
+    def test_futelvo_comment_workflow_is_multilingual_and_safe(self):
+        body = read(os.path.join(SKILLS, "yt-comment", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "Dari", "Questions",
+                     "Corrections", "Criticism", "Spam, bait and abuse",
+                     "personal information", "gameplay", "Moderation",
+                     "Do not publish"):
+            self.assertIn(term, body)
+        self.assertNotIn("Heart freely", body)
+
 
 if __name__ == "__main__":
     unittest.main()
