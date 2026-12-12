@@ -1,4 +1,4 @@
-"""Regression tests for the seven tools. Standard library only, like the tools themselves.
+"""Regression tests for the nine tools. Standard library only, like the tools themselves.
 
     python3 -m unittest discover -s tests -v
 """
@@ -382,6 +382,15 @@ class Skills(unittest.TestCase):
             self.assertIn("\ndescription:", body, d)
             for rel in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:py|json))", body):
                 self.assertTrue(os.path.exists(os.path.normpath(os.path.join(SKILLS, d, rel))), (d, rel))
+
+    def test_every_skill_documents_active_profile_resolution(self):
+        for d in sorted(os.listdir(SKILLS)):
+            body = read(os.path.join(SKILLS, d, "SKILL.md"))
+            self.assertTrue(
+                "profiles/futelvo/voice.md" in body or "active channel profile" in body.lower()
+                or "voice.md" in body,
+                f"{d} does not explain how to resolve the channel voice profile"
+            )
 
     def test_futelvo_seo_is_pillar_and_language_aware(self):
         body = read(os.path.join(SKILLS, "yt-seo", "SKILL.md"))
