@@ -7,6 +7,10 @@ description: >-
   transcript.
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/deadair.py *)
 ---
+## Active channel profile
+
+When working in the FUTELVO repository, read `profiles/futelvo/voice.md` before drafting or evaluating content. Outside this repository, read the creator's configured voice file if available. Apply the selected video's language and content pillar; do not assume English or force every pillar into every upload.
+
 
 # yt-edit
 
