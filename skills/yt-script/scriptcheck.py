@@ -6,11 +6,11 @@
 
 Errors (exit 1): length outside the target; a paragraph outside 30-75 words (one paragraph is one
 breath-group, and one take for a voice model); characters that trip narrators and captions (digits,
-semicolons, brackets, dashes, double quotes); a paragraph that stops mid-sentence; an opening that
-scores under 60 on hookscore.py.
-Warnings: sentences over 28 words; a capitalised word missing from "names" (often a second spelling
-of a name); a name spelled two ways; no midpoint turn (a question or a "but" near the middle);
-no sources listed.
+semicolons, brackets, dashes, double quotes); a paragraph that stops mid-sentence; an English opening
+that scores under the configured threshold on hookscore.py.
+Warnings: non-English openings receive a partial score and require manual language-specific review;
+sentences over 28 words; a capitalised word missing from "names" (often a second spelling of a name);
+a name spelled two ways; no midpoint turn (a question or a "but" near the middle); no sources listed.
 """
 import argparse, json, os, re, sys
 
