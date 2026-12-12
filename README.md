@@ -158,7 +158,7 @@ Claude rewrites them in your voice.
 
 | | |
 | --- | --- |
-| `/yt-plan` | A week that fits the hours you really have: one main video, one quick one, Shorts cut from the main one. |
+| `/yt-plan` | A realistic plan built around your available time, existing footage, priorities and production capacity. |
 | `/yt-viral` | What's working in your niche, ranked against **each channel's own** normal views, not raw counts. |
 | `/yt-research` | For anything that retells a source: a cited brief of what the source says, then an independent fact check of the script. |
 | `/yt-script` | Five openings scored, the best kept, then a script written for the ear, with what's on screen, checked before recording. |
@@ -192,9 +192,8 @@ Claude rewrites them in your voice.
 /plugin install youtube-agent-skill@utillayer
 ```
 
-**2. Tell it how you sound.** Copy [`templates/voice.md`](templates/voice.md) to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your videos and say *"write my
-voice.md from these"*. Every skill reads it before writing.
+**2. Set your channel voice.** For FUTELVO, keep `profiles/futelvo/voice.md` with the repository; the skills use that profile when working in this project. For another channel, copy [`templates/voice.md`](templates/voice.md) to
+`~/.claude/youtube/voice.md` and fill it in, or provide examples and create a voice profile. Skills use the active profile where applicable.
 
 **3. Ask.**
 
@@ -277,8 +276,7 @@ Studio's own A/B test rather than trusting either score.
 **Help you copy.** `/yt-viral` gives you the shape of what worked, never the video. Remaking someone
 else's outlier with the names changed is what YouTube's inauthentic-content policy demonetises.
 
-The hook panel's word lists are English. Filler detection knows English, Spanish, Hindi and Nepali.
-Other languages get the timing-based checks, and the tools say so instead of guessing.
+The hook panel's word lists are English; non-English hook checks can return a clearly labelled partial score. Filler detection includes English, Spanish, Hindi, Nepali and Dari/Persian patterns. Other languages receive only the checks the tools can support, rather than guessed language-specific results.
 
 ---
 
