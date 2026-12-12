@@ -296,6 +296,18 @@ class Shorts(unittest.TestCase):
         self.assertTrue(shorts.unpunctuated(deadair.load(fixture("auto.vtt"))))
         self.assertFalse(shorts.unpunctuated(deadair.load(fixture("talk.srt"))))
 
+    def test_non_english_candidates_use_partial_hook_score(self):
+        rows = shorts.candidates(deadair.load(fixture("talk.srt")), language="other")
+        self.assertTrue(rows)
+        self.assertTrue(all(row["formula"] == "Not evaluated (English-only formulas)" for row in rows))
+
+    def test_cli_accepts_non_english_mode(self):
+        code, out, err = run("yt-shorts/shorts.py", "talk.srt", "--language", "other", "--json")
+        self.assertEqual(code, 0, err)
+        payload = json.loads(out)
+        self.assertTrue(payload["spans"])
+        self.assertEqual(payload["spans"][0]["formula"], "Not evaluated (English-only formulas)")
+
     def test_cli_rejects_long_max(self):
         code, _, err = run("yt-shorts/shorts.py", "talk.srt", "--max", "300")
         self.assertNotEqual(code, 0)
