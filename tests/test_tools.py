@@ -400,6 +400,15 @@ class Skills(unittest.TestCase):
             self.assertIn(term, body)
         self.assertNotIn("Two or three uploads a week", body)
 
+    def test_futelvo_audit_is_evidence_based_and_multiformat(self):
+        body = read(os.path.join(SKILLS, "yt-audit", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "Football", "Gaming",
+                     "Highlights", "Shorts", "CTR", "retention",
+                     "not assessable", "sample size", "rights",
+                     "English-only properties unscored"):
+            self.assertIn(term, body)
+        self.assertNotIn("Six videos in a week", body)
+
 
 if __name__ == "__main__":
     unittest.main()
