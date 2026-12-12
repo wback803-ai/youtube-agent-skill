@@ -15,7 +15,8 @@ The script is the video. Everything after it - voice, edit, thumbnail - can only
 words did not earn. Two tools here keep the writing honest:
 
 ```bash
-python3 ${CLAUDE_SKILL_DIR}/hookscore.py hooks.txt       # score and rank opening lines
+python3 ${CLAUDE_SKILL_DIR}/hookscore.py hooks.txt       # score and rank English opening lines
+python3 ${CLAUDE_SKILL_DIR}/hookscore.py --language other --hook "..."  # partial score for other languages
 python3 ${CLAUDE_SKILL_DIR}/scriptcheck.py script.json   # is it ready to be spoken?
 ```
 
@@ -38,10 +39,13 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 The first fifteen seconds decide the video. They must keep the title's promise, open a question the
 viewer cannot answer yet, and show the answer is coming.
 
-Write **five** openings against [the 21 formulas](hooks.json), score them with `hookscore.py`, and
-show the best two with their scores. Pick the more accurate one if they are close: a hook the video
-does not deliver is worse than a weaker one it does. No channel intro, no "before we start", no
-subscribe request - those are where the early drop comes from.
+Write **five** openings against [the 21 formulas](hooks.json), then score them with `hookscore.py`.
+The formula matcher and address/stakes/curiosity word lists are English-only. For non-English
+scripts, use `--language other`; report the partial score as partial, do not rank it against full
+English scores, and judge address, stakes, curiosity, and formula fit manually in the script's
+language. Never present the English-only pattern result as a translation-aware assessment.
+Pick the more accurate opening if candidates are close: a hook the video does not deliver is worse
+than a weaker one it does. No channel intro, no "before we start", no subscribe request.
 
 ## The body
 
