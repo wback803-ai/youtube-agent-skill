@@ -30,7 +30,7 @@ def load(path):
         return d.get("text", ""), d.get("names", []), d.get("sources", [])
     return open(path, encoding="utf-8-sig").read(), [], []
 
-def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
+def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60, language="en"):
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     errors, warns = [], []
     total = sum(len(p.split()) for p in paras)
@@ -58,7 +58,7 @@ def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
         for sent in re.split(r"(?<=[.?!])\s+", paras[0]):
             hook.append(sent)
             if len(" ".join(hook).split()) >= 14: break
-        _, verdict, formula, _ = hookscore(" ".join(hook))
+        _, verdict, formula, _ = hookscore(" ".join(hook), language=language)
         if verdict < hook_min: errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
         mid = paras[max(1, len(paras) * 2 // 5): max(2, len(paras) * 3 // 5)]
         if not any("?" in p or re.search(r"\b(but|yet|until|then)\b", p, re.I) for p in mid):
@@ -69,12 +69,12 @@ def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("script"); ap.add_argument("--words", default="750-1500", help="target length, e.g. 900-1500")
-    ap.add_argument("--hook-min", type=int, default=60); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--hook-min", type=int, default=60); ap.add_argument("--language", choices=("en", "other"), default="en"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if not os.path.exists(a.script): ap.error(f"no such file: {a.script}")
     lo, hi = (int(x) for x in a.words.split("-"))
     text, names, sources = load(a.script)
-    r = check(text, names, sources, lo, hi, a.hook_min)
+    r = check(text, names, sources, lo, hi, a.hook_min, a.language)
     if a.json: print(json.dumps(r, indent=1)); sys.exit(1 if r["errors"] else 0)
     print(f"\n  {a.script}: {r['words']} words, {r['paragraphs']} paragraphs, {len(r['errors'])} errors, {len(r['warnings'])} warnings\n")
     for e in r["errors"]: print(f"    x  {e}")
