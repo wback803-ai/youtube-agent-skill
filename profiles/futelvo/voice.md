@@ -1,9 +1,10 @@
 # FUTELVO — YouTube Channel Voice Profile
 
 > Upstream project: youtube-agent-skill by UtilLayer. This is an optional channel profile.
-> To activate it with the current skills, copy this file to:
-> `~/.claude/youtube/voice.md`
-> The skills read that exact path. This profile does not change or replace upstream defaults.
+> Skills in this repository checkout reference this file when working on FUTELVO.
+> If you use the skills from a separate/global installation, copy this file to
+> `~/.claude/youtube/voice.md` (Windows: `$HOME\.claude\youtube\voice.md`).
+> The upstream marketplace package does not automatically include this fork's profile or skill changes.
 
 ## Channel identity
 
