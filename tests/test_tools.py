@@ -391,6 +391,15 @@ class Skills(unittest.TestCase):
             self.assertIn(term, body)
         self.assertNotIn("exactly one hashtag", body.lower())
 
+    def test_futelvo_plan_respects_capacity_and_existing_material(self):
+        body = read(os.path.join(SKILLS, "yt-plan", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "available time",
+                     "existing", "Football", "Gaming", "Highlights",
+                     "Shorts", "rights", "best day", "fallback plan",
+                     "minimum viable plan"):
+            self.assertIn(term, body)
+        self.assertNotIn("Two or three uploads a week", body)
+
 
 if __name__ == "__main__":
     unittest.main()
