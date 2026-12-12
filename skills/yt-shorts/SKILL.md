@@ -15,6 +15,7 @@ nothing around it**, and those are rarer.
 ```bash
 python3 ${CLAUDE_SKILL_DIR}/shorts.py transcript.srt              # top 5, 20-55s each
 python3 ${CLAUDE_SKILL_DIR}/shorts.py transcript.srt --top 8 --max 90 --json
+python3 ${CLAUDE_SKILL_DIR}/shorts.py transcript.srt --language other  # partial hook score for Dari/other languages
 ```
 
 The tools live in this skill's folder. `${CLAUDE_SKILL_DIR}` is that folder in Claude Code; anywhere
