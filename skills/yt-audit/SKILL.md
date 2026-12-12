@@ -1,45 +1,59 @@
 ---
 name: yt-audit
 description: >-
-  Review a whole YouTube channel - packaging, consistency, openings, rhythm -
-  and end with the single fix that matters most. Use for "audit my channel",
-  "why isn't my channel growing", "review my videos", or a pasted channel link.
+  Review a YouTube channel using its actual uploads, available analytics and
+  creator goals. Identify the single highest-impact next improvement. Use for
+  "audit my channel", "why isn't my channel growing", "review my videos", or a channel link.
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/../yt-package/title.py *) Bash(python3 ${CLAUDE_SKILL_DIR}/../yt-script/hookscore.py *)
 ---
 
 # yt-audit
 
-A list of twenty problems is a way to avoid the one that matters. This review ends with **one** fix.
+A list of twenty problems is a way to avoid the one that matters. Review the evidence available,
+identify its limits, and end with **one** practical next fix.
 
 ## Before you start
 
-1. Read `~/.claude/youtube/voice.md` if it exists. If not, ask for three of the creator's videos
-   and write it.
-2. Never make up a number. Use the channel's figures or none.
+1. Read the active channel profile. In this repository, use `profiles/futelvo/voice.md` for FUTELVO; otherwise use the creator's configured voice file.
+2. Establish the audit scope: channel overview, a selected group of uploads, or a specific format/pillar. Do not imply a full-channel audit from a small sample.
+3. Use only supplied channel pages, video links, transcripts, thumbnails, and YouTube Studio exports. If data is missing, mark it unavailable; do not invent views, CTR, retention, upload dates, audience demographics, or benchmarks.
+4. Separate observations from hypotheses and recommendations. Scores from helper tools are editorial heuristics, not YouTube ranking signals.
+5. Compare like with like: Shorts against Shorts, long-form against long-form, and comparable content pillars where enough examples exist.
 
-## What to look at, in order
+## FUTELVO audit lanes
 
-1. **The last ten titles, as a list** - the way the channel page shows them. Do they promise
-   different things? Lint them with `${CLAUDE_SKILL_DIR}/../yt-package/title.py`. When every title has
-   the same shape, the problem is the format, not the titles.
-2. **The thumbnails, at feed size.** Shrink them. What still reads? If three are unreadable small,
-   that is the fix and nothing else matters yet.
-3. **The first fifteen seconds of the last three videos.** Transcribe them and score them with
-   `${CLAUDE_SKILL_DIR}/../yt-script/hookscore.py`. This is where most channels lose people.
-4. **Upload rhythm.** Consistency, not frequency. Six videos in a week and then a silent month does
-   more harm than one every fortnight forever.
-5. **Retention**, if they can export it: `/yt-retention`.
+Review the actual content mix across:
+- **Football:** distinguish previews, recaps, analysis, history and player/team features. Check factual claims and sourcing where relevant.
+- **Gaming:** verify that descriptions match the recorded game, edition, platform, mode and career/season continuity. Do not confuse gameplay with real match outcomes.
+- **Highlights:** check that descriptions match the footage and flag unclear publication rights. Never recommend copyright evasion.
+- **Shorts:** assess whether each clip makes sense independently, has readable framing/captions, and preserves the context of the moment.
+
+Do not demand equal representation of all four pillars. Assess the channel against the creator's stated goals and the material actually available.
+
+## What to look at
+
+1. **Packaging:** review available titles and thumbnails together. Check clarity, distinct promises, mobile readability and whether the package accurately represents the video. Use the adjacent yt-package title checker as an optional editorial aid; do not treat its score as a prediction.
+2. **Opening and delivery:** review supplied transcripts or footage notes. Use the adjacent yt-script hook checker only when its language mode is appropriate. For other languages, label English-only properties unscored rather than treating them as failures.
+3. **Viewer response:** use actual Studio CTR, retention and traffic exports when supplied. Compare equivalent formats and time windows; avoid causal claims from small samples.
+4. **Publishing rhythm:** describe the observed cadence only when upload dates are available. Do not prescribe frequency or a best posting day without evidence and creator capacity.
+5. **Production workflow:** identify avoidable bottlenecks only when the creator's process or supplied project status supports the observation.
+6. **Safety and integrity:** flag unsupported football claims, misleading gameplay framing, unclear footage rights, and metadata that promises more than the video delivers.
+
+## Evidence rules
+
+- State the sample size and date range when known.
+- Mark each finding as **observed**, **possible explanation**, or **not assessable**.
+- Do not compare raw views across Shorts and long-form as if they were equivalent.
+- Do not infer audience geography, age, interests, or language from the channel name or brand.
+- Do not claim a change caused growth unless the supplied evidence supports that conclusion.
+- If the sample is too small, give a limited preliminary review and name the missing evidence needed for a stronger audit.
 
 ## What to hand back
 
-- The single biggest fix, named, with what to do about it this week.
-- Three things that already work, so they are not broken by accident. Specific: "your energy is
-  good" is not an observation.
-- What not to do yet, and why.
+- **One highest-priority fix**, with a concrete action the creator can take next.
+- Up to three specific strengths supported by examples; omit this section if none can be verified.
+- The evidence and limitations behind the recommendation.
+- What not to change yet, and why.
+- A small, feasible next step that respects the creator's available time and resources.
 
-No praise you do not mean at the start, no twenty-item list at the end.
-
-## Before you hand it over
-
-This skill drafts; you publish. End with the copy-ready block and one question: **post it as is,
-or another pass?**
+This skill audits; it does not publish, change channel settings, or guarantee reach. The creator reviews and decides.

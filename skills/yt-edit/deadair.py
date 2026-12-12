@@ -25,6 +25,9 @@ FILLER_ONLY = re.compile(r"^[\s,.\-?!¿¡…।]*((um+|uh+|er+|ah+|hmm+|so|okay|
                          # hindi, romanised and devanagari
                          r"matlab|toh|haa?n|ach+h?a|dekho|yaa?r|th[ie]e?k hai|chalo|arr?ey|arre|"
                          r"मतलब|तो|हाँ|हां|अच्छा|देखो|यार|ठीक है|चलो|अरे|"
+                         # Dari / Persian: common spoken fillers (whole-cue matches only)
+                         r"یعنی|خب|خوب|ببین|مثلاً|مثلا|آها|اها|ام+|اِم+|"
+                         r"در واقع|به اصطلاح|چی میگن|چی میگم|"
                          # nepali, romanised and devanagari
                          r"ani|ta|ni|la|khai|hai|haina|hoina|ke re|"
                          r"अनि|त|नि|ल|खै|हैन|होइन|के रे)[\s,.\-?!¿¡…।]*)+$", re.I)

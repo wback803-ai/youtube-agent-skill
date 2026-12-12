@@ -28,6 +28,10 @@ def check(title, thumb=None):
     t = title.strip()
     n = len(t)
     issues, good = [], []
+    if not t:
+        issues.append(("empty", "title is empty"))
+    if any(ch in t for ch in "<>"):
+        issues.append(("forbidden-character", "YouTube titles cannot contain < or >"))
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
     elif n > DESKTOP: issues.append(("length", f"{n} characters - desktop search cuts near {DESKTOP}"))
     else: good.append(f"{n} characters, inside the {DESKTOP}-character desktop cut")
@@ -41,10 +45,9 @@ def check(title, thumb=None):
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
-    else: issues.append(("no-number", "no figure - if there is a real number, name or date for this, use it"))
     if t.rstrip().endswith(("?", "؟", "？")): good.append("open question in the title")
     front = [w for w in words(t)[:3] if w not in STOP]
-    if not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
+    if t and not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
     if thumb:
         tw, hw = set(words(t)) - STOP, set(words(thumb)) - STOP
         shared = tw & hw

@@ -18,7 +18,8 @@ from deadair import load  # noqa: E402  (same parser, one implementation)
 STOP = set("the a an of for to in on and or is are was were be been with this that it as at by from "
            "you your i my we our they them he she but so if then than there here what which who how "
            "when where why not no yes do does did just really very like about into over out up down "
-           "can could will would should have has had get got make made go going went one two".split())
+           "can could will would should have has had get got make made go going went one two "
+           "برای همین همان یعنی مثلا".split())
 
 # Letters in any script, with an apostrophe allowed inside a word so "don't" stays one token.
 # [a-z']{4,} cut every word at its first accent and dropped non-Latin scripts entirely.

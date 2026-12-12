@@ -8,9 +8,13 @@ and an average would hide it.
     python3 hookscore.py hooks.txt            # one hook per line, ranked
     python3 hookscore.py --hook "one line"    # score a single hook
     python3 hookscore.py --json hooks.txt     # machine-readable
+    python3 hookscore.py --language other --hook "..."  # language-neutral partial score
 
-The word lists (filler, "you", stakes, curiosity) are English. A hook in another language still gets
-SPECIFICITY and BREVITY scored properly; the other three will read low and say nothing useful.
+The word lists (filler, "you", stakes, curiosity) are English. Use --language other for hooks in
+other languages: only language-neutral SPECIFICITY and BREVITY are scored, while the three
+English-only properties and English formula matching are explicitly marked unavailable. This is
+a partial heuristic, not a translated or language-aware quality score. The default remains English
+to preserve existing behavior and callers.
 
 WHAT THIS CAN AND CANNOT TELL YOU. The weights are hand-set heuristics, not a fitted model, and there
 is no published dataset behind them. They reliably mark the openings that waste the first seconds -
@@ -87,7 +91,20 @@ def classify(t):
         if n > hits: best, hits = f, n
     return (best["name"] if best else "Unclassified"), hits
 
-def score(t):
+def score(t, language="en"):
+    if language not in ("en", "other"):
+        raise ValueError("language must be 'en' or 'other'")
+    if language == "other":
+        parts = {
+            "SPECIFICITY": specificity(t),
+            "ADDRESS": None,
+            "STAKES": None,
+            "CURIOSITY": None,
+            "BREVITY": brevity(t),
+        }
+        vals = [v for v in parts.values() if v is not None]
+        verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
+        return parts, verdict, "Not evaluated (English-only formulas)", 0
     parts = {n: fn(t) for n, fn in PROPS}
     vals = list(parts.values())
     verdict = round(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals))
@@ -100,11 +117,18 @@ def report(t, parts, verdict, name, hits):
     print(f"\n  {t.strip()}")
     print(f"  {'-' * min(72, max(20, len(t.strip())))}")
     for k, v in parts.items():
-        print(f"    {k:<12} {v:3d}  {'#' * (v // 5)}")
-    print(f"    {'VERDICT':<12} {verdict:3d}  {band(verdict)}")
-    print(f"    formula      {name}" + (f"  ({hits} pattern{'s' if hits != 1 else ''} matched)" if hits else "  (no formula matched - that is usually a summary, not a hook)"))
-    low = min(parts, key=parts.get)
+        if v is None:
+            print(f"    {k:<12}  --  NOT SCORED (English-only)")
+        else:
+            print(f"    {k:<12} {v:3d}  {'#' * (v // 5)}")
+    partial = any(v is None for v in parts.values())
+    print(f"    {'PARTIAL' if partial else 'VERDICT':<12} {verdict:3d}  {band(verdict)}")
+    print(f"    formula      {name}" + (f"  ({hits} pattern{'s' if hits != 1 else ''} matched)" if hits else "  (not evaluated for this language)" if partial else "  (no formula matched - that is usually a summary, not a hook)"))
+    scored = {k: v for k, v in parts.items() if v is not None}
+    low = min(scored, key=scored.get)
     print(f"    weakest      {low} - {FIX[low]}")
+    if partial:
+        print("    note         partial language-neutral score; do not compare with full English scores")
 
 FIX = {
  "SPECIFICITY": "swap one adjective for a number, a name or a date",
@@ -119,6 +143,8 @@ def main():
     p.add_argument("file", nargs="?", help="one hook per line")
     p.add_argument("--hook", help="score a single hook")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--language", choices=("en", "other"), default="en",
+                   help="en preserves the original English score; other skips English-only checks")
     a = p.parse_args()
     if a.hook:
         lines = [a.hook]
@@ -129,8 +155,10 @@ def main():
     if not lines: p.error("no hooks in that file")
     out = []
     for t in lines:
-        parts, verdict, name, hits = score(t)
-        out.append({"hook": t.strip(), "properties": parts, "verdict": verdict,
+        parts, verdict, name, hits = score(t, language=a.language)
+        out.append({"hook": t.strip(), "language_mode": a.language,
+                    "score_type": "partial" if a.language == "other" else "full",
+                    "properties": parts, "verdict": verdict,
                     "band": band(verdict), "formula": name, "matched": hits})
     out.sort(key=lambda r: -r["verdict"])
     if a.json:
