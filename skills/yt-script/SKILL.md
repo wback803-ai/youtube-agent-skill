@@ -26,10 +26,11 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 
 ## Before you start
 
-1. Read `profiles/futelvo/voice.md` if it exists: who the viewer is, how the creator talks, the
-   words they never use, the claims they will not make. If it is missing, ask for three of their
-   videos, work out the voice, and write the file. Words in someone else's voice cannot be read
-   aloud convincingly.
+1. Resolve the active channel before using voice guidance. Use `profiles/futelvo/voice.md` only
+   when the requested channel is FUTELVO. In a separate installation, use the configured voice file
+   only when it is confirmed to belong to the active channel. Never apply FUTELVO guidance to another
+   channel. If no applicable profile exists, ask for three of the creator's videos or proceed without
+   assuming a voice.
 2. If the video retells a book, a record or history, run `/yt-research` first and write from its
    brief. Nothing goes in the script that is not in the brief.
 3. Never make up a number, a result or a quote. If a line needs a figure you do not have, ask for

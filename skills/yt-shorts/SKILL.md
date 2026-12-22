@@ -33,8 +33,10 @@ case. A `whisper` transcript gives cleaner cuts.
 
 ## Before you start
 
-Read `profiles/futelvo/voice.md` if it exists. The new opening line is spoken or captioned in the
-creator's voice, and the "will not claim" list still applies.
+Resolve the active channel before using voice guidance. Use `profiles/futelvo/voice.md` only
+when the requested channel is FUTELVO. In a separate installation, use the configured voice file
+only when it is confirmed to belong to the active channel. Never apply FUTELVO guidance to another
+channel. If no applicable profile exists, use only the voice guidance supplied for this video.
 
 ## Picking
 

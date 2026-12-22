@@ -124,6 +124,14 @@ class HookScore(unittest.TestCase):
         self.assertEqual(hits, 0)
         self.assertGreaterEqual(verdict, 0)
 
+    def test_other_language_specificity_skips_english_word_lists(self):
+        so_score = hookscore.score("so", language="other")[0]["SPECIFICITY"]
+        filler_score = hookscore.score("welcome", language="other")[0]["SPECIFICITY"]
+        caps_score = hookscore.score("Madrid", language="other")[0]["SPECIFICITY"]
+        self.assertEqual(so_score, filler_score)
+        self.assertEqual(filler_score, caps_score)
+        self.assertGreater(hookscore.score("10", language="other")[0]["SPECIFICITY"], so_score)
+
     def test_english_default_is_unchanged(self):
         implicit = hookscore.score("Why do you lose 40% of viewers?")[0]
         explicit = hookscore.score("Why do you lose 40% of viewers?", language="en")[0]
@@ -375,7 +383,7 @@ class ScriptCheck(unittest.TestCase):
         self.assertEqual(r["errors"], [])
 
     def test_non_english_script_can_use_partial_hook_score(self):
-        paras = ["چرا این مسابقه در دقیقه نود تغییر کرد؟ " + " ".join(["این یک متن آزمایشی برای بررسی زبان دری است"] * 6)]
+        paras = ["چرا این مسابقه در دقیقه نود تغییر کرد؟ " + " ".join(["این یک متن آزمایشی برای بررسی زبان دری است"] * 6) + "."]
         paras += [self.PARA] * 7
         r = scriptcheck.check(self.text(paras), names=[], sources=["x"], lo=100, hi=2000,
                               language="other")

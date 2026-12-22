@@ -91,12 +91,18 @@ def classify(t):
         if n > hits: best, hits = f, n
     return (best["name"] if best else "Unclassified"), hits
 
+def specificity_neutral(t):
+    """Score numeric detail without English vocabulary or capitalization assumptions."""
+    if not words(t): return 0
+    nums = len(CONCRETE.findall(t))
+    return max(0, min(100, 34 + nums * 22))
+
 def score(t, language="en"):
     if language not in ("en", "other"):
         raise ValueError("language must be 'en' or 'other'")
     if language == "other":
         parts = {
-            "SPECIFICITY": specificity(t),
+            "SPECIFICITY": specificity_neutral(t),
             "ADDRESS": None,
             "STAKES": None,
             "CURIOSITY": None,

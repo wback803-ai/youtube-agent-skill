@@ -25,8 +25,10 @@ yt-dlp --skip-download --write-auto-subs --sub-langs en --sub-format vtt -o tran
 
 ## Before you start
 
-Read `profiles/futelvo/voice.md` if it exists: chapter titles are the creator's words, not yours.
-Without it, title plainly and mention that the voice file would sharpen them.
+Resolve the active channel before using voice guidance. Use `profiles/futelvo/voice.md` only
+when the requested channel is FUTELVO. In a separate installation, use the configured voice file
+only when it is confirmed to belong to the active channel. Never apply FUTELVO guidance to another
+channel. Without an applicable profile, title plainly.
 
 ## YouTube's rules
 

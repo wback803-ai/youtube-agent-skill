@@ -23,8 +23,11 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 
 ## Before you start
 
-1. Read `profiles/futelvo/voice.md` if it exists. If not, ask for three of the creator's videos
-   and write it. The title should sound like the person in the video.
+1. Resolve the active channel before using voice guidance. Use `profiles/futelvo/voice.md` only
+   when the requested channel is FUTELVO. In a separate installation, use the configured voice file
+   only when it is confirmed to belong to the active channel. Never apply FUTELVO guidance to another
+   channel. If no applicable profile exists, do not invent a voice; ask for examples when voice matching
+   is needed.
 2. Never make up a number. "Doubled" needs the before and after. A number is optional: do not add one just to satisfy the linter.
 
 ## What the linter checks, and why

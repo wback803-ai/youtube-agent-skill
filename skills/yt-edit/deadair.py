@@ -17,7 +17,7 @@ runtime you would land on, and you apply it in whatever editor you use. Nothing 
 """
 import argparse, json, os, re, sys
 
-FILLER_ONLY = re.compile(r"^[\s,.\-?!¿¡…।]*((um+|uh+|er+|ah+|hmm+|so|okay|ok|right|yeah|like|anyway|"
+FILLER_ONLY = re.compile(r"^[\s,.\-?!¿¡…।،؛]*((um+|uh+|er+|ah+|hmm+|so|okay|ok|right|yeah|like|anyway|"
                          r"basically|actually|you know|i mean|let me see|hold on|"
                          # spanish
                          r"eh+|este+|bueno|pues|o sea|osea|digamos|a ver|vale|"
@@ -30,7 +30,7 @@ FILLER_ONLY = re.compile(r"^[\s,.\-?!¿¡…।]*((um+|uh+|er+|ah+|hmm+|so|okay|
                          r"در واقع|به اصطلاح|چی میگن|چی میگم|"
                          # nepali, romanised and devanagari
                          r"ani|ta|ni|la|khai|hai|haina|hoina|ke re|"
-                         r"अनि|त|नि|ल|खै|हैन|होइन|के रे)[\s,.\-?!¿¡…।]*)+$", re.I)
+                         r"अनि|त|नि|ल|खै|हैन|होइन|के रे)[\s,.\-?!¿¡…।،؛]*)+$", re.I)
 TAG = re.compile(r"<[^>]*>")
 # [Music], [Applause], (laughs) - caption annotations, never speech. Left in, they become chapter
 # titles and the first line of a Short.
