@@ -7,6 +7,10 @@ description: >-
   transcript.
 allowed-tools: Bash(python3 ${CLAUDE_SKILL_DIR}/deadair.py *)
 ---
+## Active channel profile
+
+When working in the FUTELVO repository, read `profiles/futelvo/voice.md` before drafting or evaluating content. Outside this repository, read the creator's configured voice file if available. Apply the selected video's language and content pillar; do not assume English or force every pillar into every upload.
+
 
 # yt-edit
 
@@ -36,7 +40,8 @@ punctuation; a `whisper` transcript does, and gives cleaner sentence edges. Neve
 - **DEAD**: gaps longer than the floor, trimmed from the middle so both sides keep a breath.
   Cutting tight against speech is what makes a tightened take sound breathless.
 - **FILLER**: cues that are nothing but filler - English ("um", "so yeah", "basically"), Spanish
-  ("bueno", "o sea"), Hindi ("matlab", "accha", "मतलब") and Nepali ("ani", "khai", "अनि"). Other
+  ("bueno", "o sea"), Hindi ("matlab", "accha", "मतलब"), Nepali ("ani", "khai", "अनि"), and
+  common Dari/Persian fillers ("یعنی", "خب", "مثلاً", "آها", "اممم"). Other
   languages get DEAD and REPEAT only; say so.
 - **REPEAT**: a sentence started again. The abandoned attempt is the one cut, usually the shorter,
   and it is found even with an "um" between the two tries.

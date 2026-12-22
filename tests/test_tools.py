@@ -1,4 +1,4 @@
-"""Regression tests for the seven tools. Standard library only, like the tools themselves.
+"""Regression tests for the nine tools. Standard library only, like the tools themselves.
 
     python3 -m unittest discover -s tests -v
 """
@@ -64,6 +64,12 @@ class DeadAir(unittest.TestCase):
         for s in ("are", "matlab kya hai", "मतलब यह है कि", "tomato"):
             self.assertFalse(deadair.FILLER_ONLY.match(s), s)
 
+    def test_dari_persian_fillers(self):
+        for s in ("یعنی، خب", "خب", "خوب، ببین", "مثلاً", "آها", "اممم", "در واقع", "چی میگن"):
+            self.assertTrue(deadair.FILLER_ONLY.match(s), s)
+        for s in ("خوب بازی کرد", "یعنی این مسابقه مهم است", "خبر تازه", "ببین این گل را"):
+            self.assertFalse(deadair.FILLER_ONLY.match(s), s)
+
     def test_caption_annotations_are_not_speech(self):
         import tempfile
         with tempfile.NamedTemporaryFile("w", suffix=".srt", delete=False, encoding="utf-8") as f:
@@ -107,6 +113,38 @@ class HookScore(unittest.TestCase):
         # "stop" matches both The Mistake and The Warning once each; The Mistake is listed first
         self.assertEqual(hookscore.classify("Stop wasting your mornings")[0], "The Mistake")
 
+    def test_other_language_marks_english_properties_unscored(self):
+        parts, verdict, formula, hits = hookscore.score(
+            "چرا این مسابقه در دقیقه نود تغییر کرد؟", language="other")
+        self.assertIsNotNone(parts["SPECIFICITY"])
+        self.assertIsNotNone(parts["BREVITY"])
+        for key in ("ADDRESS", "STAKES", "CURIOSITY"):
+            self.assertIsNone(parts[key])
+        self.assertEqual(formula, "Not evaluated (English-only formulas)")
+        self.assertEqual(hits, 0)
+        self.assertGreaterEqual(verdict, 0)
+
+    def test_other_language_specificity_skips_english_word_lists(self):
+        so_score = hookscore.score("so", language="other")[0]["SPECIFICITY"]
+        filler_score = hookscore.score("welcome", language="other")[0]["SPECIFICITY"]
+        caps_score = hookscore.score("Madrid", language="other")[0]["SPECIFICITY"]
+        self.assertEqual(so_score, filler_score)
+        self.assertEqual(filler_score, caps_score)
+        self.assertGreater(hookscore.score("10", language="other")[0]["SPECIFICITY"], so_score)
+
+    def test_english_default_is_unchanged(self):
+        implicit = hookscore.score("Why do you lose 40% of viewers?")[0]
+        explicit = hookscore.score("Why do you lose 40% of viewers?", language="en")[0]
+        self.assertEqual(implicit, explicit)
+
+    def test_other_language_cli_json_marks_partial_score(self):
+        code, out, err = run("yt-script/hookscore.py", "--language", "other",
+                             "--hook", "چرا این مسابقه تغییر کرد؟", "--json")
+        self.assertEqual(code, 0, err)
+        row = json.loads(out)[0]
+        self.assertEqual(row["score_type"], "partial")
+        self.assertIsNone(row["properties"]["ADDRESS"])
+
     def test_cli_missing_file_fails(self):
         code, _, err = run("yt-script/hookscore.py", "nope.txt")
         self.assertNotEqual(code, 0)
@@ -146,6 +184,26 @@ class Title(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("Qué", out)
 
+    def test_dari_title_does_not_need_a_number(self):
+        r = title.check("گل آخر رئال مادرید در لحظه حساس")
+        kinds = [k for k, _ in r["issues"]]
+        self.assertNotIn("no-number", kinds)
+        self.assertNotIn("front-load", kinds)
+
+    def test_number_is_optional_but_real_figures_are_noted(self):
+        plain = title.check("A dramatic late winner")
+        numbered = title.check("A dramatic winner in 2026")
+        self.assertNotIn("no-number", [k for k, _ in plain["issues"]])
+        self.assertIn("carries a concrete figure (2026)", numbered["good"])
+
+    def test_forbidden_angle_brackets_are_flagged(self):
+        r = title.check("Real Madrid <vs> Barcelona")
+        self.assertIn("forbidden-character", [k for k, _ in r["issues"]])
+
+    def test_empty_title_is_flagged(self):
+        r = title.check("")
+        self.assertIn("empty", [k for k, _ in r["issues"]])
+
 
 class Chapters(unittest.TestCase):
     def test_valid_and_on_section_breaks(self):
@@ -162,6 +220,7 @@ class Chapters(unittest.TestCase):
         self.assertEqual(chapters.keywords("Codificación de scripts"), {"codificación", "scripts"})
         self.assertEqual(chapters.keywords("привет настройка канала"), {"привет", "настройка", "канала"})
         self.assertIn("don't", chapters.keywords("don't stop"))
+        self.assertEqual(chapters.keywords("برای همین یعنی فوتبال بازی"), {"فوتبال", "بازی"})
 
     def test_hour_labels(self):
         self.assertEqual(chapters.mmss(65), "01:05")
@@ -245,6 +304,18 @@ class Shorts(unittest.TestCase):
         self.assertTrue(shorts.unpunctuated(deadair.load(fixture("auto.vtt"))))
         self.assertFalse(shorts.unpunctuated(deadair.load(fixture("talk.srt"))))
 
+    def test_non_english_candidates_use_partial_hook_score(self):
+        rows = shorts.candidates(deadair.load(fixture("talk.srt")), language="other")
+        self.assertTrue(rows)
+        self.assertTrue(all(row["formula"] == "Not evaluated (English-only formulas)" for row in rows))
+
+    def test_cli_accepts_non_english_mode(self):
+        code, out, err = run("yt-shorts/shorts.py", "talk.srt", "--language", "other", "--json")
+        self.assertEqual(code, 0, err)
+        payload = json.loads(out)
+        self.assertTrue(payload["spans"])
+        self.assertEqual(payload["spans"][0]["formula"], "Not evaluated (English-only formulas)")
+
     def test_cli_rejects_long_max(self):
         code, _, err = run("yt-shorts/shorts.py", "talk.srt", "--max", "300")
         self.assertNotEqual(code, 0)
@@ -311,6 +382,14 @@ class ScriptCheck(unittest.TestCase):
         r = scriptcheck.check(self.text([hook] + [self.PARA] * 3 + [mid + " " + self.PARA[:60] + "."] + [self.PARA] * 3), names=[], sources=["x"], lo=100, hi=2000)
         self.assertEqual(r["errors"], [])
 
+    def test_non_english_script_can_use_partial_hook_score(self):
+        paras = ["چرا این مسابقه در دقیقه نود تغییر کرد؟ " + " ".join(["این یک متن آزمایشی برای بررسی زبان دری است"] * 6) + "."]
+        paras += [self.PARA] * 7
+        r = scriptcheck.check(self.text(paras), names=[], sources=["x"], lo=100, hi=2000,
+                              language="other")
+        self.assertEqual(r["errors"], [])
+        self.assertTrue(any("partial language-neutral score" in w for w in r["warnings"]))
+
     def test_errors(self):
         r = scriptcheck.check(self.text(["Hello everyone, welcome back to the channel today.", "In 1999 we went; it was (sort of) fine - really"]), lo=750, hi=1500)
         e = " ".join(r["errors"])
@@ -331,6 +410,50 @@ class Skills(unittest.TestCase):
             self.assertIn("\ndescription:", body, d)
             for rel in re.findall(r"\$\{CLAUDE_SKILL_DIR\}/([\w./-]+\.(?:py|json))", body):
                 self.assertTrue(os.path.exists(os.path.normpath(os.path.join(SKILLS, d, rel))), (d, rel))
+
+    def test_every_skill_documents_active_profile_resolution(self):
+        for d in sorted(os.listdir(SKILLS)):
+            body = read(os.path.join(SKILLS, d, "SKILL.md"))
+            self.assertTrue(
+                "profiles/futelvo/voice.md" in body or "active channel profile" in body.lower()
+                or "voice.md" in body,
+                f"{d} does not explain how to resolve the channel voice profile"
+            )
+
+    def test_futelvo_seo_is_pillar_and_language_aware(self):
+        body = read(os.path.join(SKILLS, "yt-seo", "SKILL.md"))
+        for term in ("Real football", "Gaming", "Highlights", "Shorts",
+                     "5,000-byte", "500 characters", "optional", "Dari",
+                     "rights or permission", "three realistic searches"):
+            self.assertIn(term, body)
+        self.assertNotIn("exactly one hashtag", body.lower())
+
+    def test_futelvo_plan_respects_capacity_and_existing_material(self):
+        body = read(os.path.join(SKILLS, "yt-plan", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "available time",
+                     "existing", "Football", "Gaming", "Highlights",
+                     "Shorts", "rights", "best day", "fallback plan",
+                     "minimum viable plan"):
+            self.assertIn(term, body)
+        self.assertNotIn("Two or three uploads a week", body)
+
+    def test_futelvo_audit_is_evidence_based_and_multiformat(self):
+        body = read(os.path.join(SKILLS, "yt-audit", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "Football", "Gaming",
+                     "Highlights", "Shorts", "CTR", "retention",
+                     "not assessable", "sample size", "rights",
+                     "English-only properties unscored"):
+            self.assertIn(term, body)
+        self.assertNotIn("Six videos in a week", body)
+
+    def test_futelvo_comment_workflow_is_multilingual_and_safe(self):
+        body = read(os.path.join(SKILLS, "yt-comment", "SKILL.md"))
+        for term in ("profiles/futelvo/voice.md", "Dari", "Questions",
+                     "Corrections", "Criticism", "Spam, bait and abuse",
+                     "personal information", "gameplay", "Moderation",
+                     "Do not publish"):
+            self.assertIn(term, body)
+        self.assertNotIn("Heart freely", body)
 
 
 if __name__ == "__main__":

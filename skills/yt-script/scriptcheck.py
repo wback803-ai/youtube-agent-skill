@@ -6,11 +6,11 @@
 
 Errors (exit 1): length outside the target; a paragraph outside 30-75 words (one paragraph is one
 breath-group, and one take for a voice model); characters that trip narrators and captions (digits,
-semicolons, brackets, dashes, double quotes); a paragraph that stops mid-sentence; an opening that
-scores under 60 on hookscore.py.
-Warnings: sentences over 28 words; a capitalised word missing from "names" (often a second spelling
-of a name); a name spelled two ways; no midpoint turn (a question or a "but" near the middle);
-no sources listed.
+semicolons, brackets, dashes, double quotes); a paragraph that stops mid-sentence; an English opening
+that scores under the configured threshold on hookscore.py.
+Warnings: non-English openings receive a partial score and require manual language-specific review;
+sentences over 28 words; a capitalised word missing from "names" (often a second spelling of a name);
+a name spelled two ways; no midpoint turn (a question or a "but" near the middle); no sources listed.
 """
 import argparse, json, os, re, sys
 
@@ -30,7 +30,7 @@ def load(path):
         return d.get("text", ""), d.get("names", []), d.get("sources", [])
     return open(path, encoding="utf-8-sig").read(), [], []
 
-def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
+def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60, language="en"):
     paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     errors, warns = [], []
     total = sum(len(p.split()) for p in paras)
@@ -58,8 +58,14 @@ def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
         for sent in re.split(r"(?<=[.?!])\s+", paras[0]):
             hook.append(sent)
             if len(" ".join(hook).split()) >= 14: break
-        _, verdict, formula, _ = hookscore(" ".join(hook))
-        if verdict < hook_min: errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
+        _, verdict, formula, _ = hookscore(" ".join(hook), language=language)
+        if language == "en" and verdict < hook_min:
+            errors.append(f"opening scores {verdict} on hookscore.py (need {hook_min}): '{' '.join(hook)[:70]}'")
+        elif language == "other":
+            warns.append(
+                f"opening has a partial language-neutral score of {verdict}; "
+                "review address, stakes, curiosity and formula fit manually in the script language"
+            )
         mid = paras[max(1, len(paras) * 2 // 5): max(2, len(paras) * 3 // 5)]
         if not any("?" in p or re.search(r"\b(but|yet|until|then)\b", p, re.I) for p in mid):
             warns.append("no turn near the middle - a question or a reversal around 45% resets attention")
@@ -69,12 +75,12 @@ def check(text, names=(), sources=(), lo=750, hi=1500, hook_min=60):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("script"); ap.add_argument("--words", default="750-1500", help="target length, e.g. 900-1500")
-    ap.add_argument("--hook-min", type=int, default=60); ap.add_argument("--json", action="store_true")
+    ap.add_argument("--hook-min", type=int, default=60); ap.add_argument("--language", choices=("en", "other"), default="en"); ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     if not os.path.exists(a.script): ap.error(f"no such file: {a.script}")
     lo, hi = (int(x) for x in a.words.split("-"))
     text, names, sources = load(a.script)
-    r = check(text, names, sources, lo, hi, a.hook_min)
+    r = check(text, names, sources, lo, hi, a.hook_min, a.language)
     if a.json: print(json.dumps(r, indent=1)); sys.exit(1 if r["errors"] else 0)
     print(f"\n  {a.script}: {r['words']} words, {r['paragraphs']} paragraphs, {len(r['errors'])} errors, {len(r['warnings'])} warnings\n")
     for e in r["errors"]: print(f"    x  {e}")

@@ -158,7 +158,7 @@ Claude rewrites them in your voice.
 
 | | |
 | --- | --- |
-| `/yt-plan` | A week that fits the hours you really have: one main video, one quick one, Shorts cut from the main one. |
+| `/yt-plan` | A realistic plan built around your available time, existing footage, priorities and production capacity. |
 | `/yt-viral` | What's working in your niche, ranked against **each channel's own** normal views, not raw counts. |
 | `/yt-research` | For anything that retells a source: a cited brief of what the source says, then an independent fact check of the script. |
 | `/yt-script` | Five openings scored, the best kept, then a script written for the ear, with what's on screen, checked before recording. |
@@ -192,9 +192,24 @@ Claude rewrites them in your voice.
 /plugin install youtube-agent-skill@utillayer
 ```
 
-**2. Tell it how you sound.** Copy [`templates/voice.md`](templates/voice.md) to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your videos and say *"write my
-voice.md from these"*. Every skill reads it before writing.
+**2. Set your channel voice.** The FUTELVO profile is included at [`profiles/futelvo/voice.md`](profiles/futelvo/voice.md).
+
+- **Using the skills from this repository checkout:** keep the repository available and run the skills in this project; the FUTELVO-aware skill instructions point to `profiles/futelvo/voice.md`.
+- **Using skills installed separately (for example, in `~/.claude/skills/`):** copy the profile to the configured voice-file location so skills running outside this checkout can find it.
+
+PowerShell (Windows):
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\youtube" | Out-Null
+Copy-Item "profiles/futelvo/voice.md" "$HOME\.claude\youtube\voice.md" -Force
+```
+
+Bash (macOS/Linux):
+```bash
+mkdir -p ~/.claude/youtube
+cp profiles/futelvo/voice.md ~/.claude/youtube/voice.md
+```
+
+For another channel, copy [`templates/voice.md`](templates/voice.md) to the same configured location and fill it in. Do not assume the profile is loaded automatically when using a separately installed upstream marketplace version.
 
 **3. Ask.**
 
@@ -235,7 +250,8 @@ into a chat also works, without the tools.
 Plain Python 3.8+, standard library only. They work without Claude too.
 
 ```bash
-python3 skills/yt-script/hookscore.py --hook "one line"         # score an opening
+python3 skills/yt-script/hookscore.py --hook "one line"         # score an English opening
+python3 skills/yt-script/hookscore.py --language other --hook "..." # partial, language-neutral score
 python3 skills/yt-script/scriptcheck.py script.json             # is a script ready to be spoken?
 python3 skills/yt-package/title.py --title "..." --thumb "..."  # title + thumbnail check
 python3 skills/yt-research/sourcekit.py find source.txt "..."   # where a source says it, with line numbers
@@ -276,8 +292,7 @@ Studio's own A/B test rather than trusting either score.
 **Help you copy.** `/yt-viral` gives you the shape of what worked, never the video. Remaking someone
 else's outlier with the names changed is what YouTube's inauthentic-content policy demonetises.
 
-The hook panel's word lists are English. Filler detection knows English, Spanish, Hindi and Nepali.
-Other languages get the timing-based checks, and the tools say so instead of guessing.
+The hook panel's word lists are English; non-English hook checks can return a clearly labelled partial score. Filler detection includes English, Spanish, Hindi, Nepali and Dari/Persian patterns. Other languages receive only the checks the tools can support, rather than guessed language-specific results.
 
 ---
 

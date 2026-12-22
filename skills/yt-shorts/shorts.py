@@ -35,7 +35,7 @@ def first_word(t):
     w = re.findall(r"[^\W\d_]+", t.lower())
     return w[0] if w else ""
 
-def candidates(cues, lo=20.0, hi=55.0):
+def candidates(cues, lo=20.0, hi=55.0, language="en"):
     out = []
     for i, (s, _, t) in enumerate(cues):
         if FILLER_ONLY.match(t): continue
@@ -54,7 +54,7 @@ def candidates(cues, lo=20.0, hi=55.0):
         close, j = best
         text = " ".join(c[2] for c in cues[i:j + 1])
         line = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0][:240]
-        _, verdict, formula, _ = hookscore(line)
+        _, verdict, formula, _ = hookscore(line, language=language)
         open_score = (0.5 if fresh else 0) + (0.5 if opener not in DANGLING else 0)
         total = round(100 * (0.45 * verdict / 100 + 0.30 * open_score + 0.25 * min(close, 1.0)))
         flags = []
@@ -86,13 +86,14 @@ def main():
     p.add_argument("--top", type=int, default=5)
     p.add_argument("--min", type=float, default=20.0, help="shortest span, seconds")
     p.add_argument("--max", type=float, default=55.0, help="longest span, seconds (Shorts allow up to 180)")
+    p.add_argument("--language", choices=("en", "other"), default="en", help="use partial language-neutral hook scoring for non-English transcripts")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
     if not os.path.exists(a.transcript): p.error(f"no such file: {a.transcript}")
     if a.max > 180: p.error("--max over 180s is no longer a Short")
     cues = load(a.transcript)
     if not cues: print("no cues found - is this an srt, vtt or whisper json?"); sys.exit(1)
-    kept = pick(candidates(cues, a.min, a.max), a.top)
+    kept = pick(candidates(cues, a.min, a.max, a.language), a.top)
     punctuated = not unpunctuated(cues)
     if a.json: print(json.dumps({"punctuated": punctuated, "spans": kept}, indent=1, ensure_ascii=False)); return
     print(f"\n  {a.transcript}   {len(cues)} cues, spans of {a.min:.0f}-{a.max:.0f}s\n")

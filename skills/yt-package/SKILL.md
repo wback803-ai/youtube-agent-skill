@@ -23,9 +23,12 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
 
 ## Before you start
 
-1. Read `~/.claude/youtube/voice.md` if it exists. If not, ask for three of the creator's videos
-   and write it. The title should sound like the person in the video.
-2. Never make up a number. "Doubled" needs the before and after.
+1. Resolve the active channel before using voice guidance. Use `profiles/futelvo/voice.md` only
+   when the requested channel is FUTELVO. In a separate installation, use the configured voice file
+   only when it is confirmed to belong to the active channel. Never apply FUTELVO guidance to another
+   channel. If no applicable profile exists, do not invent a voice; ask for examples when voice matching
+   is needed.
+2. Never make up a number. "Doubled" needs the before and after. A number is optional: do not add one just to satisfy the linter.
 
 ## What the linter checks, and why
 
@@ -35,7 +38,8 @@ it does not expand (claude.ai, Codex), use the folder this SKILL.md was loaded f
   `<` `>` are not allowed.
 - **Repetition.** The thumbnail says what the title does not.
 - **Thumbnail words.** Three at most. A fourth turns to mush at feed size.
-- **Something concrete.** A number, a name or a date beats any adjective.
+- **Something concrete.** A relevant name, team, competition, game mode, event or verified figure can make a title specific. A number is not required; never invent one to improve a score.
+- **Language.** The linter handles Unicode word boundaries and title/thumbnail word overlap across scripts, but it does not understand meaning or judge translation quality. Review Dari and other non-English titles with a fluent speaker.
 - **Capitals.** Two all-caps words is the limit before it reads as shouting.
 
 ## The method
